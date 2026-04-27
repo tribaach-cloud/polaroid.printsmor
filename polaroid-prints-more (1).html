@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polaroid Prints More — Tes souvenirs, imprimés 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & ROOT ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+:root{
+  --cream:#FBF6F0;
+  --cream2:#F5EDE3;
+  --blush:#F2D0DC;
+  --blush2:#E8B4C4;
+  --rose:#D4708A;
+  --rose-dark:#B85572;
+  --rose-light:#F9E4EB;
+  --brown:#2C1F1A;
+  --brown2:#5C3D35;
+  --brown3:#8B6057;
+  --nude:#E8D8CF;
+  --nude2:#D4C4BB;
+  --white:#FFFFFF;
+  --gold:#C4A882;
+  --gold2:#A08660;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-arabic:'Tajawal',sans-serif;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+body{font-family:var(--font-body);background:var(--cream);color:var(--brown);overflow-x:hidden;cursor:none}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor{position:fixed;width:8px;height:8px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:multiply}
+.cursor-follower{position:fixed;width:32px;height:32px;border:1.5px solid var(--rose);border-radius:50%;pointer-events:none;z-index:9998;transition:transform 0.2s var(--ease-out),opacity 0.2s}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s var(--ease-out);background:transparent}
+nav.scrolled{background:rgba(251,246,240,0.95);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--nude)}
+.nav-logo{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;font-style:italic;color:var(--brown);letter-spacing:0.02em;text-decoration:none}
+.nav-logo span{color:var(--rose)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:0.82rem;color:var(--brown2);font-weight:400;letter-spacing:0.04em;transition:color 0.2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--rose)}
+.nav-cart{position:relative;background:var(--rose);color:white;border:none;padding:0.55rem 1.4rem;border-radius:30px;font-family:var(--font-body);font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.5rem;letter-spacing:0.02em}
+.nav-cart:hover{background:var(--rose-dark);transform:translateY(-1px)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--brown);color:white;width:18px;height:18px;border-radius:50%;font-size:0.65rem;display:flex;align-items:center;justify-content:center;font-weight:500}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--brown);transition:all 0.3s;display:block}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--cream);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu a{font-family:var(--font-serif);font-size:2rem;font-weight:300;color:var(--brown);text-decoration:none;font-style:italic}
+.mobile-menu-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--brown)}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6rem 4rem 4rem 5rem;position:relative;overflow:hidden;background:var(--cream)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5}
+.hero-blob-1{width:600px;height:600px;background:var(--blush);top:-100px;right:-100px}
+.hero-blob-2{width:400px;height:400px;background:var(--nude);bottom:-50px;left:-50px}
+.hero-blob-3{width:300px;height:300px;background:var(--blush2);top:30%;left:30%;opacity:0.3}
+.hero-content{position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:var(--rose-light);border:1px solid var(--blush2);color:var(--rose-dark);font-size:0.75rem;padding:0.4rem 1rem;border-radius:20px;margin-bottom:2rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+.hero-tag::before{content:'✦';font-size:0.65rem}
+.hero-title{font-family:var(--font-serif);font-size:clamp(3rem,5vw,4.8rem);font-weight:300;line-height:1.15;color:var(--brown);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-title .line2{display:block;font-size:0.7em;color:var(--brown3);margin-top:0.3rem}
+.hero-sub{font-size:1rem;color:var(--brown3);line-height:1.8;margin-bottom:2.5rem;max-width:440px;font-weight:300}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-hero{background:var(--rose);color:white;border:none;padding:1rem 2.2rem;border-radius:40px;font-family:var(--font-body);font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.3s var(--ease-spring);box-shadow:0 8px 30px rgba(212,112,138,0.35);letter-spacing:0.02em}
+.btn-hero:hover{background:var(--rose-dark);transform:translateY(-3px);box-shadow:0 12px 40px rgba(212,112,138,0.45)}
+.btn-outline{background:transparent;color:var(--brown2);border:1.5px solid var(--nude2);padding:0.95rem 2rem;border-radius:40px;font-family:var(--font-body);font-size:0.88rem;cursor:pointer;transition:all 0.25s;letter-spacing:0.02em}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose)}
+.hero-trust{display:flex;align-items:center;gap:1rem;margin-top:2.5rem}
+.hero-trust-avatars{display:flex}
+.hero-trust-avatars .av{width:34px;height:34px;border-radius:50%;border:2.5px solid white;margin-right:-10px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:600}
+.av1{background:#F4C0D1;color:var(--rose-dark)}
+.av2{background:#E8D8CF;color:var(--brown2)}
+.av3{background:#D4C4BB;color:var(--brown3)}
+.av4{background:var(--blush2);color:var(--rose-dark)}
+.hero-trust-text{font-size:0.8rem;color:var(--brown3);line-height:1.4}
+.hero-trust-text strong{color:var(--brown);font-weight:500}
+
+/* POLAROID COLLAGE */
+.hero-visual{position:relative;z-index:2;height:560px}
+.pol{position:absolute;background:white;padding:10px 10px 36px;box-shadow:0 15px 40px rgba(44,31,26,0.12);transition:all 0.4s var(--ease-out)}
+.pol:hover{transform:rotate(0deg) scale(1.06) !important;z-index:10;box-shadow:0 25px 60px rgba(44,31,26,0.2)}
+.pol-inner{width:100%;height:calc(100% - 46px);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+.pol-label{font-family:var(--font-serif);font-size:0.7rem;text-align:center;color:var(--brown3);font-style:italic;margin-top:8px}
+.pol1{width:180px;height:210px;top:30px;right:20px;transform:rotate(-6deg);background:#fff;animation:floatA 5s ease-in-out infinite}
+.pol2{width:160px;height:190px;top:150px;right:220px;transform:rotate(5deg);background:#fff;animation:floatB 6s ease-in-out infinite 0.8s}
+.pol3{width:170px;height:200px;top:310px;right:60px;transform:rotate(-2deg);background:#fff;animation:floatA 5.5s ease-in-out infinite 1.5s}
+.pol4{width:150px;height:180px;top:20px;right:240px;transform:rotate(8deg);background:#fff;animation:floatB 4.8s ease-in-out infinite 0.4s}
+.pol5{width:140px;height:165px;top:360px;right:250px;transform:rotate(-7deg);background:#fff;animation:floatA 5.2s ease-in-out infinite 2s}
+.fill1{background:linear-gradient(135deg,#F7D6E0,#E89AB0)}
+.fill2{background:linear-gradient(135deg,#EADFD8,#F4C0D1)}
+.fill3{background:linear-gradient(135deg,#E89AB0,#EADFD8)}
+.fill4{background:linear-gradient(135deg,#FFF8F5,#F7D6E0)}
+.fill5{background:linear-gradient(135deg,#F4C0D1,#D4708A)}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(var(--r,-6deg))}50%{transform:translateY(-14px) rotate(var(--r,-6deg))}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(var(--r,5deg))}50%{transform:translateY(-10px) rotate(var(--r,5deg))}}
+.pol1{--r:-6deg}.pol2{--r:5deg}.pol3{--r:-2deg}.pol4{--r:8deg}.pol5{--r:-7deg}
+
+/* MARQUEE */
+.marquee-strip{background:var(--rose);padding:0.8rem 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;gap:0;animation:marquee 18s linear infinite}
+.marquee-item{font-size:0.78rem;color:white;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;padding:0 2rem}
+.marquee-item::after{content:'✦';margin-left:2rem;opacity:0.6}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-top:1px solid var(--nude);border-bottom:1px solid var(--nude)}
+.stat{text-align:center;padding:2.5rem 1rem;border-right:1px solid var(--nude)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--font-serif);font-size:2.8rem;font-weight:300;color:var(--rose);line-height:1;display:block;margin-bottom:0.4rem}
+.stat-l{font-size:0.78rem;color:var(--brown3);letter-spacing:0.04em;text-transform:uppercase}
+
+/* ===== SECTION COMMONS ===== */
+section{padding:6rem 5rem}
+.s-label{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:1rem}
+.s-title{font-family:var(--font-serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;color:var(--brown);line-height:1.2;margin-bottom:1rem}
+.s-title em{font-style:italic;color:var(--rose)}
+.s-sub{font-size:0.95rem;color:var(--brown3);max-width:520px;line-height:1.75;font-weight:300}
+.s-head{margin-bottom:3.5rem}
+
+/* ===== WHY US ===== */
+.why-section{background:var(--cream2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.why-card{background:white;border-radius:20px;padding:2.5rem 2rem;border:1px solid var(--nude);transition:all 0.35s var(--ease-out);position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--rose),var(--blush2));transform:scaleX(0);transform-origin:left;transition:transform 0.35s var(--ease-out)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(44,31,26,0.1)}
+.why-icon{width:52px;height:52px;background:var(--rose-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.5rem}
+.why-title{font-family:var(--font-serif);font-size:1.25rem;font-weight:400;color:var(--brown);margin-bottom:0.6rem}
+.why-text{font-size:0.88rem;color:var(--brown3);line-height:1.7;font-weight:300}
+
+/* ===== PACKS ===== */
+.packs-section{background:var(--cream)}
+.packs-tabs{display:flex;gap:0.5rem;margin-bottom:3rem;flex-wrap:wrap}
+.pack-tab{background:transparent;border:1.5px solid var(--nude2);color:var(--brown3);padding:0.6rem 1.5rem;border-radius:25px;font-family:var(--font-body);font-size:0.85rem;cursor:pointer;transition:all 0.2s;font-weight:400}
+.pack-tab.active{background:var(--rose);border-color:var(--rose);color:white;font-weight:500}
+.pack-tab:hover:not(.active){border-color:var(--rose);color:var(--rose)}
+.packs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem}
+.pack-card{background:white;border:1.5px solid var(--nude);border-radius:22px;padding:2rem 1.5rem;text-align:center;transition:all 0.3s var(--ease-out);cursor:pointer;position:relative}
+.pack-card:hover{border-color:var(--rose);transform:translateY(-6px);box-shadow:0 16px 45px rgba(212,112,138,0.18)}
+.pack-card.pop{border-color:var(--rose);background:linear-gradient(160deg,white 60%,var(--rose-light))}
+.pop-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--rose);color:white;font-size:0.68rem;font-weight:600;padding:0.3rem 1.1rem;border-radius:15px;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap}
+.pack-photos-num{font-family:var(--font-serif);font-size:4.5rem;font-weight:300;color:var(--rose);line-height:1;margin-bottom:0.2rem}
+.pack-photos-unit{font-size:0.78rem;color:var(--brown3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.8rem}
+.pack-free{background:var(--rose-light);color:var(--rose-dark);font-size:0.72rem;font-weight:600;padding:0.25rem 0.8rem;border-radius:10px;display:inline-block;margin-bottom:1.2rem}
+.pack-price{font-family:var(--font-serif);font-size:2.2rem;font-weight:300;color:var(--brown);margin-bottom:1.5rem}
+.pack-price sub{font-size:1rem;vertical-align:middle;color:var(--brown3)}
+.pack-per{font-size:0.72rem;color:var(--brown3);margin-bottom:1.5rem;margin-top:-1rem;display:block}
+.add-cart-btn{width:100%;background:var(--rose);color:white;border:none;padding:0.8rem;border-radius:25px;font-family:var(--font-body);font-size:0.85rem;font-weight:500;cursor:pointer;transition:all 0.25s var(--ease-spring);letter-spacing:0.02em}
+.add-cart-btn:hover{background:var(--rose-dark);transform:scale(1.03)}
+.add-cart-btn:active{transform:scale(0.98)}
+.pack-card.pack-hidden{display:none}
+
+/* ===== GALLERY ===== */
+.gallery-section{background:var(--cream2);padding:6rem 0}
+.gallery-head{padding:0 5rem;margin-bottom:3rem}
+.gallery-scroll{display:flex;gap:1rem;overflow-x:auto;padding:0 5rem 1rem;scrollbar-width:none}
+.gallery-scroll::-webkit-scrollbar{display:none}
+.g-item{flex:0 0 auto;border-radius:16px;overflow:hidden;transition:transform 0.3s var(--ease-out)}
+.g-item:hover{transform:scale(1.04)}
+.g-item:nth-child(odd){margin-top:20px}
+.g-placeholder{width:220px;height:280px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-radius:16px;position:relative;overflow:hidden}
+.g-placeholder::after{content:'polaroid prints more';position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:var(--font-serif);font-size:0.65rem;font-style:italic;color:rgba(255,255,255,0.7);letter-spacing:0.1em}
+.g1{background:linear-gradient(135deg,#F7D6E0 0%,#E89AB0 100%)}
+.g2{background:linear-gradient(135deg,#EADFD8 0%,#D4C4BB 100%)}
+.g3{background:linear-gradient(135deg,#F4C0D1 0%,#D4708A 100%)}
+.g4{background:linear-gradient(135deg,#FFF8F5 0%,#F7D6E0 100%)}
+.g5{background:linear-gradient(135deg,#E8D8CF 0%,#C4A882 100%)}
+.g6{background:linear-gradient(135deg,#F2D0DC 0%,#B85572 100%)}
+
+/* ===== REVIEWS ===== */
+.reviews-section{background:white}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.review-card{background:var(--cream);border-radius:20px;padding:2rem;border:1px solid var(--nude);transition:all 0.3s}
+.review-card:hover{border-color:var(--blush2);transform:translateY(-4px)}
+.review-stars{color:var(--rose);font-size:0.85rem;margin-bottom:1rem;letter-spacing:0.1em}
+.review-text{font-family:var(--font-serif);font-size:1.05rem;font-weight:300;font-style:italic;color:var(--brown);line-height:1.65;margin-bottom:1.5rem}
+.review-author{display:flex;align-items:center;gap:0.8rem}
+.r-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:600;color:var(--rose-dark);background:var(--blush);flex-shrink:0}
+.r-name{font-size:0.88rem;font-weight:500;color:var(--brown)}
+.r-city{font-size:0.75rem;color:var(--brown3)}
+.review-tag{display:inline-block;background:var(--rose-light);color:var(--rose-dark);font-size:0.68rem;padding:0.2rem 0.7rem;border-radius:10px;margin-bottom:0.8rem;font-weight:500}
+
+/* ===== HOW ===== */
+.how-section{background:var(--cream2)}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.how-step{text-align:center;padding:2rem 1.5rem;position:relative}
+.how-step:not(:last-child)::after{content:'→';position:absolute;top:2.5rem;right:-0.8rem;font-size:1.2rem;color:var(--nude2)}
+.how-num{font-family:var(--font-serif);font-size:4rem;font-weight:300;color:var(--nude2);line-height:1;margin-bottom:0.5rem}
+.how-icon-wrap{width:60px;height:60px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1.2rem;box-shadow:0 4px 20px rgba(44,31,26,0.08)}
+.how-title{font-family:var(--font-serif);font-size:1.15rem;color:var(--brown);margin-bottom:0.5rem;font-weight:400}
+.how-text{font-size:0.85rem;color:var(--brown3);line-height:1.65;font-weight:300}
+
+/* ===== CTA BANNER ===== */
+.cta-banner{background:var(--rose);position:relative;overflow:hidden;text-align:center;padding:6rem 5rem}
+.cta-banner::before{content:'';position:absolute;top:-80px;left:-80px;width:350px;height:350px;background:rgba(255,255,255,0.1);border-radius:50%}
+.cta-banner::after{content:'';position:absolute;bottom:-60px;right:-60px;width:280px;height:280px;background:rgba(255,255,255,0.07);border-radius:50%}
+.cta-title{font-family:var(--font-serif);font-size:clamp(2.5rem,5vw,4rem);font-weight:300;font-style:italic;color:white;margin-bottom:1rem;position:relative;z-index:1}
+.cta-sub{font-size:1rem;color:rgba(255,255,255,0.85);margin-bottom:2.5rem;position:relative;z-index:1;font-weight:300}
+.btn-white{background:white;color:var(--rose-dark);border:none;padding:1.1rem 2.8rem;border-radius:40px;font-family:var(--font-body);font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.3s var(--ease-spring);box-shadow:0 8px 30px rgba(0,0,0,0.15);position:relative;z-index:1;letter-spacing:0.02em}
+.btn-white:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 45px rgba(0,0,0,0.2)}
+
+/* ===== DELIVERY BADGE ===== */
+.delivery-row{display:flex;align-items:center;justify-content:center;gap:3rem;padding:2.5rem 5rem;background:var(--brown);color:white;flex-wrap:wrap}
+.delivery-item{display:flex;align-items:center;gap:0.8rem;font-size:0.88rem}
+.delivery-item span:first-child{font-size:1.3rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--brown);border-top:1px solid rgba(255,255,255,0.08);padding:3rem 5rem;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;color:rgba(255,255,255,0.6)}
+.footer-brand .f-logo{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;font-style:italic;color:white;margin-bottom:1rem;display:block}
+.footer-brand p{font-size:0.82rem;line-height:1.7;max-width:280px}
+footer h4{color:white;font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.2rem}
+footer ul{list-style:none}
+footer ul li{font-size:0.82rem;margin-bottom:0.6rem}
+footer ul a{color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s}
+footer ul a:hover{color:var(--blush)}
+.footer-bottom{background:var(--brown);border-top:1px solid rgba(255,255,255,0.08);padding:1.2rem 5rem;display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:rgba(255,255,255,0.4)}
+.footer-bottom span{color:var(--rose)}
+.social-links{display:flex;gap:1rem}
+.social-links a{color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.2s;font-size:0.82rem}
+.social-links a:hover{color:var(--blush)}
+
+/* ===== CART DRAWER ===== */
+.cart-overlay{position:fixed;inset:0;background:rgba(44,31,26,0.4);z-index:1100;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:white;z-index:1101;transform:translateX(100%);transition:transform 0.45s var(--ease-out);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{padding:1.8rem 2rem;border-bottom:1px solid var(--nude);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:var(--font-serif);font-size:1.5rem;font-weight:300;color:var(--brown)}
+.cart-close{background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--brown3);transition:color 0.2s}
+.cart-close:hover{color:var(--rose)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-empty{text-align:center;padding:4rem 2rem}
+.cart-empty-icon{font-size:3rem;margin-bottom:1rem}
+.cart-empty p{font-family:var(--font-serif);font-size:1.1rem;font-style:italic;color:var(--brown3)}
+.cart-item{display:flex;align-items:center;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--nude)}
+.cart-item-icon{width:52px;height:52px;background:var(--rose-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:0.9rem;font-weight:500;color:var(--brown);margin-bottom:0.2rem}
+.cart-item-type{font-size:0.75rem;color:var(--brown3)}
+.cart-item-price{font-family:var(--font-serif);font-size:1.1rem;color:var(--rose);margin-left:auto;font-weight:300}
+.cart-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem}
+.qty-btn{background:var(--nude);border:none;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;color:var(--brown);font-weight:500}
+.qty-btn:hover{background:var(--rose);color:white}
+.qty-num{font-size:0.85rem;font-weight:500;color:var(--brown);min-width:20px;text-align:center}
+.cart-remove{background:none;border:none;cursor:pointer;color:var(--nude2);font-size:0.85rem;transition:color 0.2s;padding:0 0.3rem}
+.cart-remove:hover{color:var(--rose)}
+.cart-footer{padding:1.8rem 2rem;border-top:1px solid var(--nude)}
+.cart-summary{margin-bottom:1.5rem}
+.cart-row{display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;color:var(--brown3);margin-bottom:0.6rem}
+.cart-row.total{font-size:1.05rem;color:var(--brown);font-weight:500;padding-top:0.8rem;border-top:1px solid var(--nude);margin-top:0.8rem}
+.cart-row.total span:last-child{font-family:var(--font-serif);font-size:1.3rem;color:var(--rose)}
+.checkout-btn{width:100%;background:var(--rose);color:white;border:none;padding:1.1rem;border-radius:30px;font-family:var(--font-body);font-size:0.95rem;font-weight:500;cursor:pointer;transition:all 0.25s var(--ease-spring);letter-spacing:0.02em}
+.checkout-btn:hover{background:var(--rose-dark);transform:scale(1.02)}
+
+/* ===== CHECKOUT PAGE ===== */
+.checkout-page{display:none;min-height:100vh;background:var(--cream);padding:120px 5rem 5rem}
+.checkout-page.active{display:block}
+.checkout-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;max-width:1100px;margin:0 auto}
+.checkout-title{font-family:var(--font-serif);font-size:2.8rem;font-weight:300;color:var(--brown);margin-bottom:0.5rem}
+.checkout-sub{font-size:0.9rem;color:var(--brown3);margin-bottom:2.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-label{display:block;font-size:0.78rem;font-weight:500;color:var(--brown2);margin-bottom:0.5rem;letter-spacing:0.04em;text-transform:uppercase}
+.form-label .req{color:var(--rose)}
+.form-input{width:100%;background:white;border:1.5px solid var(--nude);color:var(--brown);padding:0.85rem 1.1rem;border-radius:12px;font-family:var(--font-body);font-size:0.92rem;transition:all 0.2s;outline:none}
+.form-input:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(212,112,138,0.1)}
+.form-input::placeholder{color:var(--nude2)}
+textarea.form-input{resize:vertical;min-height:90px}
+.upload-zone{border:2px dashed var(--nude2);border-radius:16px;padding:2.5rem 2rem;text-align:center;cursor:pointer;transition:all 0.2s;background:white;position:relative}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--rose);background:var(--rose-light)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-icon{font-size:2.5rem;margin-bottom:0.8rem;display:block}
+.upload-text{font-size:0.9rem;color:var(--brown3);line-height:1.5}
+.upload-text strong{color:var(--rose);font-weight:500}
+.uploaded-previews{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem}
+.preview-thumb{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid white;box-shadow:0 2px 10px rgba(44,31,26,0.1)}
+.upload-count{font-size:0.78rem;color:var(--rose);font-weight:500;margin-top:0.5rem}
+.payment-options{display:flex;flex-direction:column;gap:0.8rem}
+.payment-option{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border:1.5px solid var(--nude);border-radius:14px;cursor:pointer;transition:all 0.2s;background:white}
+.payment-option.selected,.payment-option:hover{border-color:var(--rose);background:var(--rose-light)}
+.payment-option input[type=radio]{accent-color:var(--rose);width:16px;height:16px}
+.payment-option-info{flex:1}
+.payment-option-name{font-size:0.9rem;font-weight:500;color:var(--brown)}
+.payment-option-desc{font-size:0.78rem;color:var(--brown3)}
+.payment-option-icon{font-size:1.4rem}
+/* order summary sidebar */
+.order-summary{background:white;border-radius:24px;padding:2rem;border:1px solid var(--nude);position:sticky;top:120px}
+.order-summary h3{font-family:var(--font-serif);font-size:1.4rem;font-weight:300;color:var(--brown);margin-bottom:1.5rem}
+.os-item{display:flex;align-items:center;gap:1rem;padding:0.8rem 0;border-bottom:1px solid var(--nude)}
+.os-icon{width:44px;height:44px;background:var(--rose-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.os-info{flex:1}
+.os-name{font-size:0.88rem;font-weight:500;color:var(--brown)}
+.os-qty{font-size:0.75rem;color:var(--brown3)}
+.os-price{font-family:var(--font-serif);font-size:1rem;color:var(--rose)}
+.os-divider{border:none;border-top:1px solid var(--nude);margin:1rem 0}
+.os-row{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--brown3);margin-bottom:0.5rem}
+.os-total{display:flex;justify-content:space-between;font-size:1rem;font-weight:500;color:var(--brown);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--nude)}
+.os-total span:last-child{font-family:var(--font-serif);font-size:1.4rem;color:var(--rose)}
+.place-order-btn{width:100%;background:var(--rose);color:white;border:none;padding:1.2rem;border-radius:30px;font-family:var(--font-body);font-size:1rem;font-weight:600;cursor:pointer;transition:all 0.3s var(--ease-spring);margin-top:1.5rem;letter-spacing:0.02em;box-shadow:0 8px 30px rgba(212,112,138,0.35)}
+.place-order-btn:hover{background:var(--rose-dark);transform:translateY(-3px);box-shadow:0 14px 40px rgba(212,112,138,0.45)}
+.trust-badges{display:flex;gap:1rem;margin-top:1.2rem;flex-wrap:wrap}
+.trust-b{display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--brown3)}
+.trust-b span:first-child{font-size:1rem}
+
+/* SUCCESS PAGE */
+.success-page{display:none;min-height:100vh;background:var(--cream);align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:5rem 2rem}
+.success-page.active{display:flex}
+.success-icon{width:100px;height:100px;background:var(--rose-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 2rem;animation:popIn 0.6s var(--ease-spring) forwards}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-title{font-family:var(--font-serif);font-size:3rem;font-weight:300;color:var(--brown);margin-bottom:1rem;font-style:italic}
+.success-sub{font-size:1rem;color:var(--brown3);max-width:480px;margin:0 auto 2.5rem;line-height:1.7;font-weight:300}
+.success-details{background:white;border-radius:20px;padding:2rem;max-width:400px;margin:0 auto 2.5rem;border:1px solid var(--nude);text-align:left}
+.success-details h4{font-family:var(--font-serif);font-size:1.2rem;color:var(--brown);margin-bottom:1rem}
+.success-row{display:flex;justify-content:space-between;font-size:0.88rem;color:var(--brown3);margin-bottom:0.5rem;padding-bottom:0.5rem;border-bottom:1px solid var(--nude)}
+.success-row:last-child{border-bottom:none;font-weight:500;color:var(--brown)}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--brown);color:white;padding:1rem 1.5rem;border-radius:14px;font-size:0.88rem;z-index:2000;transform:translateY(100px);opacity:0;transition:all 0.4s var(--ease-spring);display:flex;align-items:center;gap:0.7rem;box-shadow:0 8px 30px rgba(44,31,26,0.25)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast span:first-child{font-size:1.1rem}
+
+/* URGENCY BANNER */
+.urgency{background:var(--brown);color:white;text-align:center;padding:0.6rem 1rem;font-size:0.78rem;letter-spacing:0.04em}
+.urgency span{color:var(--blush2);font-weight:600}
+
+/* SCROLL ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:all 0.7s var(--ease-out)}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up-d1{transition-delay:0.1s}
+.fade-up-d2{transition-delay:0.2s}
+.fade-up-d3{transition-delay:0.3s}
+.fade-up-d4{transition-delay:0.4s}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem;min-height:auto}
+  .hero-visual{display:none}
+  section{padding:4rem 1.5rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .why-grid,.reviews-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:repeat(2,1fr)}
+  .how-step:not(:last-child)::after{display:none}
+  .packs-grid{grid-template-columns:1fr 1fr}
+  .gallery-head,.gallery-scroll{padding:0 1.5rem}
+  .cta-banner{padding:4rem 1.5rem}
+  .delivery-row{gap:1.5rem;padding:2rem 1.5rem}
+  footer{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem}
+  .footer-bottom{flex-direction:column;gap:1rem;padding:1.2rem 1.5rem;text-align:center}
+  .cart-drawer{width:100%}
+  .checkout-page{padding:100px 1.5rem 3rem}
+  .checkout-grid{grid-template-columns:1fr}
+  .order-summary{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span>💖</span><span id="toast-msg">Ajouté au panier!</span></div>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Mon Panier 🛍️</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🌸</div>
+      <p>Ton panier est vide pour l'instant…</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-summary">
+      <div class="cart-row"><span>Sous-total</span><span id="cartSubtotal">0 DH</span></div>
+      <div class="cart-row"><span>Livraison (tout le Maroc)</span><span>35 DH</span></div>
+      <div class="cart-row total"><span>Total</span><span id="cartTotal">35 DH</span></div>
+    </div>
+    <button class="checkout-btn" onclick="goToCheckout()">Commander maintenant 💖</button>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#" onclick="scrollToSection('packs');closeMobileMenu()">Nos Packs</a>
+  <a href="#" onclick="scrollToSection('gallery');closeMobileMenu()">Galerie</a>
+  <a href="#" onclick="scrollToSection('avis');closeMobileMenu()">Avis</a>
+  <a href="#" onclick="scrollToSection('comment');closeMobileMenu()">Comment ça marche</a>
+  <button class="btn-hero" onclick="openCart();closeMobileMenu()" style="margin-top:1rem">Mon panier 🛍️</button>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showHome()">Polaroid Prints <span>More</span> ✦</a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollToSection('packs')">Packs</a></li>
+    <li><a href="#" onclick="scrollToSection('gallery')">Galerie</a></li>
+    <li><a href="#" onclick="scrollToSection('avis')">Avis</a></li>
+    <li><a href="#" onclick="scrollToSection('comment')">Comment</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <button class="nav-cart" onclick="openCart()">
+      🛍️ Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================== MAIN SITE ============================== -->
+<div id="mainSite">
+
+<!-- URGENCY -->
+<div class="urgency">⚡ Offre limitée — <span>Livraison offerte</span> sur toutes commandes de +100 DH ce weekend !</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Livraison partout au Maroc en 48h</div>
+    <h1 class="hero-title">
+      Garde tes souvenirs<br>
+      <em>pour toujours</em>
+      <span class="line2">خليها تبقى معاك 💖</span>
+    </h1>
+    <p class="hero-sub">Des photos polaroid imprimées avec amour, livrées chez toi en 48h. Hda zwin, prix zwin — كل ذكرية تستحق تتطبع.</p>
+    <div class="hero-actions">
+      <button class="btn-hero" onclick="scrollToSection('packs')">Commander maintenant 🌸</button>
+      <button class="btn-outline" onclick="scrollToSection('gallery')">Voir nos créations</button>
+    </div>
+    <div class="hero-trust">
+      <div class="hero-trust-avatars">
+        <div class="av av1">S</div>
+        <div class="av av2">R</div>
+        <div class="av av3">Y</div>
+        <div class="av av4">L</div>
+      </div>
+      <div class="hero-trust-text">
+        <strong>+2,000 filles</strong> ont déjà commandé<br>
+        ⭐⭐⭐⭐⭐ 4.9/5 — "J'adore !!"
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="pol pol1"><div class="pol-inner fill1">🌸</div><div class="pol-label">best friends forever</div></div>
+    <div class="pol pol2"><div class="pol-inner fill2">💑</div><div class="pol-label">notre moment</div></div>
+    <div class="pol pol3"><div class="pol-inner fill3">✨</div><div class="pol-label">summer memories</div></div>
+    <div class="pol pol4"><div class="pol-inner fill4">🌹</div><div class="pol-label">printed with love</div></div>
+    <div class="pol pol5"><div class="pol-inner fill5">🎂</div><div class="pol-label">joyeux anniversaire</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Polaroid Prints More</span>
+    <span class="marquee-item">Livraison tout Maroc</span>
+    <span class="marquee-item">Photos Aesthetic</span>
+    <span class="marquee-item">Commande Facile</span>
+    <span class="marquee-item">Impression Premium</span>
+    <span class="marquee-item">Souvenirs Éternels</span>
+    <span class="marquee-item">Polaroid Prints More</span>
+    <span class="marquee-item">Livraison tout Maroc</span>
+    <span class="marquee-item">Photos Aesthetic</span>
+    <span class="marquee-item">Commande Facile</span>
+    <span class="marquee-item">Impression Premium</span>
+    <span class="marquee-item">Souvenirs Éternels</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat fade-up"><span class="stat-n">+2K</span><span class="stat-l">Clientes heureuses</span></div>
+  <div class="stat fade-up fade-up-d1"><span class="stat-n">48h</span><span class="stat-l">Délai de livraison</span></div>
+  <div class="stat fade-up fade-up-d2"><span class="stat-n">100%</span><span class="stat-l">Qualité garantie</span></div>
+  <div class="stat fade-up fade-up-d3"><span class="stat-n">⭐4.9</span><span class="stat-l">Note moyenne</span></div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="s-head fade-up">
+    <div class="s-label">Pourquoi nous choisir</div>
+    <h2 class="s-title">Qualité premium,<br><em>prix accessible</em></h2>
+    <p class="s-sub">Chaque photo est imprimée avec soin, emballée joliment et livrée à ton adresse — parce que tes souvenirs méritent le meilleur.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up fade-up-d1">
+      <div class="why-icon">🖨️</div>
+      <div class="why-title">Qualité Premium</div>
+      <p class="why-text">Impression haute résolution sur papier spécial polaroid. Couleurs vives, durables. Exactement comme tu les imagines.</p>
+    </div>
+    <div class="why-card fade-up fade-up-d2">
+      <div class="why-icon">📦</div>
+      <div class="why-title">Livraison partout 🇲🇦</div>
+      <p class="why-text">Livraison en 48h partout au Maroc. Emballage mignon et sécurisé. Paiement à la livraison disponible.</p>
+    </div>
+    <div class="why-card fade-up fade-up-d3">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Prix imbattables</div>
+      <p class="why-text">À partir de 3 DH la photo. Plus tu commandes, plus tu économises. Des offres spéciales chaque semaine.</p>
+    </div>
+    <div class="why-card fade-up fade-up-d1">
+      <div class="why-icon">🎁</div>
+      <div class="why-title">Cadeau parfait</div>
+      <p class="why-text">Hda zwin l'idée dial cadeau — anniversaire, graduation, Saint-Valentin. On peut ajouter un message personnalisé.</p>
+    </div>
+    <div class="why-card fade-up fade-up-d2">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Commande facile</div>
+      <p class="why-text">Sélectionne ton pack, envoie tes photos, et voilà! Pas besoin de compte ni de carte bancaire obligatoire.</p>
+    </div>
+    <div class="why-card fade-up fade-up-d3">
+      <div class="why-icon">💬</div>
+      <div class="why-title">Support réactif</div>
+      <p class="why-text">On répond en moins d'1h sur WhatsApp. Des vraies personnes, pas des bots. كنسمعوك دائما 💖</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKS -->
+<section class="packs-section" id="packs">
+  <div class="s-head fade-up">
+    <div class="s-label">Nos Offres</div>
+    <h2 class="s-title">Choisis ton pack <em>idéal</em> 💸</h2>
+    <p class="s-sub">Standard ou avec bordure colorée — à toi de choisir l'aesthetic qui te ressemble.</p>
+  </div>
+  <div class="packs-tabs">
+    <button class="pack-tab active" onclick="showPackType('standard')">Standard</button>
+    <button class="pack-tab" onclick="showPackType('color')">Bordure Colorée ✨</button>
+  </div>
+  <div class="packs-grid" id="packsGrid">
+    <!-- Standard packs -->
+    <div class="pack-card" data-type="standard" data-name="1 Photo Standard" data-price="3" data-photos="1">
+      <div class="pack-photos-num">1</div>
+      <div class="pack-photos-unit">photo polaroid</div>
+      <div class="pack-price">3 <sub>DH</sub></div>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card" data-type="standard" data-name="8 Photos Standard" data-price="24" data-photos="8">
+      <div class="pack-photos-num">8</div>
+      <div class="pack-photos-unit">photos polaroid</div>
+      <div class="pack-free">+1 offerte 🎁</div>
+      <div class="pack-price">24 <sub>DH</sub></div>
+      <span class="pack-per">= 2.66 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card pop" data-type="standard" data-name="10 Photos Standard" data-price="28" data-photos="10">
+      <div class="pop-badge">🔥 Plus populaire</div>
+      <div class="pack-photos-num">10</div>
+      <div class="pack-photos-unit">photos polaroid</div>
+      <div class="pack-price">28 <sub>DH</sub></div>
+      <span class="pack-per">= 2.80 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card" data-type="standard" data-name="20 Photos Standard" data-price="49" data-photos="20">
+      <div class="pack-photos-num">20</div>
+      <div class="pack-photos-unit">photos polaroid</div>
+      <div class="pack-price">49 <sub>DH</sub></div>
+      <span class="pack-per">= 2.45 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card" data-type="standard" data-name="30 Photos Standard" data-price="69" data-photos="30">
+      <div class="pack-photos-num">30</div>
+      <div class="pack-photos-unit">photos polaroid</div>
+      <div class="pack-free">Meilleure valeur 💎</div>
+      <div class="pack-price">69 <sub>DH</sub></div>
+      <span class="pack-per">= 2.30 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <!-- Color packs -->
+    <div class="pack-card pack-hidden" data-type="color" data-name="8 Photos Bordure Colorée" data-price="32" data-photos="8">
+      <div class="pack-photos-num">8</div>
+      <div class="pack-photos-unit">photos + bordure colorée</div>
+      <div class="pack-free">+1 offerte 🎁</div>
+      <div class="pack-price">32 <sub>DH</sub></div>
+      <span class="pack-per">= 3.55 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card pack-hidden pop" data-type="color" data-name="10 Photos Bordure Colorée" data-price="36" data-photos="10">
+      <div class="pop-badge">🔥 Plus populaire</div>
+      <div class="pack-photos-num">10</div>
+      <div class="pack-photos-unit">photos + bordure colorée</div>
+      <div class="pack-price">36 <sub>DH</sub></div>
+      <span class="pack-per">= 3.60 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card pack-hidden" data-type="color" data-name="20 Photos Bordure Colorée" data-price="70" data-photos="20">
+      <div class="pack-photos-num">20</div>
+      <div class="pack-photos-unit">photos + bordure colorée</div>
+      <div class="pack-price">70 <sub>DH</sub></div>
+      <span class="pack-per">= 3.50 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+    <div class="pack-card pack-hidden" data-type="color" data-name="30 Photos Bordure Colorée" data-price="99" data-photos="30">
+      <div class="pack-photos-num">30</div>
+      <div class="pack-photos-unit">photos + bordure colorée</div>
+      <div class="pack-free">Meilleure valeur 💎</div>
+      <div class="pack-price">99 <sub>DH</sub></div>
+      <span class="pack-per">= 3.30 DH / photo</span>
+      <button class="add-cart-btn" onclick="addToCart(this)">Ajouter au panier 💖</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-head fade-up">
+    <div class="s-label">Notre Galerie</div>
+    <h2 class="s-title">Chaque photo,<br><em>une histoire</em> 🫶</h2>
+  </div>
+  <div class="gallery-scroll">
+    <div class="g-item"><div class="g-placeholder g1">💑</div></div>
+    <div class="g-item"><div class="g-placeholder g2">👭</div></div>
+    <div class="g-item"><div class="g-placeholder g3">🌸</div></div>
+    <div class="g-item"><div class="g-placeholder g4">🎂</div></div>
+    <div class="g-item"><div class="g-placeholder g5">✨</div></div>
+    <div class="g-item"><div class="g-placeholder g6">🌹</div></div>
+    <div class="g-item"><div class="g-placeholder g1">🐾</div></div>
+    <div class="g-item"><div class="g-placeholder g3">🌊</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="comment">
+  <div class="s-head fade-up">
+    <div class="s-label">Comment ça marche</div>
+    <h2 class="s-title">Simple comme <em>3 étapes</em> ✨</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step fade-up fade-up-d1">
+      <div class="how-num">01</div>
+      <div class="how-icon-wrap">📸</div>
+      <div class="how-title">Choisis tes photos</div>
+      <p class="how-text">Sélectionne le pack qui te convient et prépare tes photos favorites depuis ton téléphone.</p>
+    </div>
+    <div class="how-step fade-up fade-up-d2">
+      <div class="how-num">02</div>
+      <div class="how-icon-wrap">📤</div>
+      <div class="how-title">Envoie ta commande</div>
+      <p class="how-text">Remplis le formulaire, upload tes photos directement sur le site. C'est tout, c'est facile !</p>
+    </div>
+    <div class="how-step fade-up fade-up-d3">
+      <div class="how-num">03</div>
+      <div class="how-icon-wrap">🖨️</div>
+      <div class="how-title">On imprime avec amour</div>
+      <p class="how-text">Chaque photo est imprimée en haute qualité, emballée soigneusement dans un joli packaging.</p>
+    </div>
+    <div class="how-step fade-up fade-up-d4">
+      <div class="how-num">04</div>
+      <div class="how-icon-wrap">💌</div>
+      <div class="how-title">Reçois chez toi</div>
+      <p class="how-text">Livraison en 48h partout au Maroc. Paiement à la livraison — zéro risque pour toi !</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="avis">
+  <div class="s-head fade-up">
+    <div class="s-label">Avis de nos clientes</div>
+    <h2 class="s-title">Elles adorent,<br><em>tu vas adorer aussi</em> 💬</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up fade-up-d1">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Bkitu mli shfthom! La qualité est incroyable et le packaging est tellement mignon. Je recommande à toutes mes amies 😭💖"</p>
+      <div class="review-author">
+        <div class="r-av">SN</div>
+        <div><div class="r-name">Sanaa B.</div><div class="r-city">📍 Casablanca — Pack 20 photos</div></div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-d2">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"J'ai commandé 30 photos pour l'anniversaire de mon amie, elles ont adoré! Ça fait le meilleur cadeau du monde vraiment 🥹✨"</p>
+      <div class="review-author">
+        <div class="r-av">RN</div>
+        <div><div class="r-name">Rania M.</div><div class="r-city">📍 Marrakech — Pack 30 photos</div></div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-d3">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Knt khayfa 3la joda, walkin wallah faqa tawa9o3at! Livraison rapide, photos nettes et prix raisonnable. Ghadi nta9iya dyal jadid 🌸"</p>
+      <div class="review-author">
+        <div class="r-av">YH</div>
+        <div><div class="r-name">Yasmine H.</div><div class="r-city">📍 Fès — Pack 10 photos bordure</div></div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-d1">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Polaroid Prints More c'est ma découverte de l'année ! J'ai décoré tout mon miroir avec mes photos et c'est tellement aesthetic 😍"</p>
+      <div class="review-author">
+        <div class="r-av">LK</div>
+        <div><div class="r-name">Lina K.</div><div class="r-city">📍 Rabat — Pack 20 photos</div></div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-d2">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"أحسن هدية ممكن تعطيها لصاحبتك! بكات من الفرح ملي شافت الصور 🥹 Merci Polaroid Prints More, vous êtes les meilleurs!!"</p>
+      <div class="review-author">
+        <div class="r-av">MA</div>
+        <div><div class="r-name">Meryem A.</div><div class="r-city">📍 Agadir — Pack 30 photos</div></div>
+      </div>
+    </div>
+    <div class="review-card fade-up fade-up-d3">
+      <div class="review-tag">Commande vérifiée ✓</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Super expérience du début à la fin. Le formulaire est simple, la communication est top, et les photos sont exactement comme je les voulais 💕"</p>
+      <div class="review-author">
+        <div class="r-av">ND</div>
+        <div><div class="r-name">Nadia D.</div><div class="r-city">📍 Tanger — Pack 8 photos bordure</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <h2 class="cta-title">Wajdi dhikrayatk daba 💌</h2>
+  <p class="cta-sub">Ne laisse pas tes souvenirs prisonniers de ton téléphone — imprime-les et garde-les pour toujours.</p>
+  <button class="btn-white" onclick="scrollToSection('packs')">Commander maintenant 🌸</button>
+</section>
+
+<!-- DELIVERY ROW -->
+<div class="delivery-row">
+  <div class="delivery-item"><span>🚚</span><span>Livraison 35 DH — partout au Maroc</span></div>
+  <div class="delivery-item"><span>💵</span><span>Paiement à la livraison disponible</span></div>
+  <div class="delivery-item"><span>⏱️</span><span>Délai: 48h ouvrables</span></div>
+  <div class="delivery-item"><span>📱</span><span>Support WhatsApp réactif</span></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="f-logo">Polaroid Prints More ✦</span>
+    <p>Des souvenirs imprimés avec amour, livrés partout au Maroc. Parce que chaque moment mérite de durer éternellement.</p>
+  </div>
+  <div>
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#" onclick="scrollToSection('packs')">Nos packs</a></li>
+      <li><a href="#" onclick="scrollToSection('gallery')">Galerie</a></li>
+      <li><a href="#" onclick="scrollToSection('avis')">Avis clients</a></li>
+      <li><a href="#" onclick="scrollToSection('comment')">Comment ça marche</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contact</h4>
+    <ul>
+      <li><a href="#">WhatsApp: +212 6XX XXX XXX</a></li>
+      <li><a href="#">Instagram: @polaroidprintsmore</a></li>
+      <li><a href="#">Email: contact@polaroidprints.ma</a></li>
+    </ul>
+    <div class="social-links" style="margin-top:1rem">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Polaroid Prints More — Fait avec <span>💖</span> au Maroc</span>
+  <span>Tous droits réservés</span>
+</div>
+
+</div><!-- /mainSite -->
+
+<!-- ============================== CHECKOUT PAGE ============================== -->
+<div class="checkout-page" id="checkoutPage">
+  <div class="checkout-grid">
+    <div>
+      <div style="margin-bottom:0.5rem;font-size:0.82rem;color:var(--brown3);cursor:pointer" onclick="showHome()">← Retour à la boutique</div>
+      <h1 class="checkout-title">Finalise ta commande 💌</h1>
+      <p class="checkout-sub">Remplis le formulaire ci-dessous et n'oublie pas d'uploader tes photos !</p>
+
+      <div class="form-group">
+        <label class="form-label">Ton prénom <span class="req">*</span></label>
+        <input type="text" class="form-input" id="fname" placeholder="Ex: Sanaa, Yasmine, Rania..." required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Numéro WhatsApp <span class="req">*</span></label>
+        <input type="tel" class="form-input" id="fphone" placeholder="06 XX XX XX XX" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ville <span class="req">*</span></label>
+        <input type="text" class="form-input" id="fcity" placeholder="Ex: Casablanca, Marrakech, Fès..." required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Adresse complète <span class="req">*</span></label>
+        <input type="text" class="form-input" id="faddress" placeholder="Rue, numéro, quartier..." required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Upload tes photos <span class="req">*</span></label>
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="photoUpload" multiple accept="image/*" onchange="handleUpload(this)">
+          <span class="upload-icon">📸</span>
+          <div class="upload-text">
+            <strong>Clique pour choisir tes photos</strong><br>
+            ou glisse-les ici — JPG, PNG acceptés<br>
+            <span style="font-size:0.78rem;color:var(--nude2)">Envoie autant de photos que ton pack le permet</span>
+          </div>
+          <div class="uploaded-previews" id="uploadedPreviews"></div>
+          <div class="upload-count" id="uploadCount"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mode de paiement <span class="req">*</span></label>
+        <div class="payment-options">
+          <label class="payment-option selected" id="payOpt1">
+            <input type="radio" name="payment" value="cod" checked onchange="selectPayment(this)">
+            <span class="payment-option-icon">💵</span>
+            <div class="payment-option-info">
+              <div class="payment-option-name">Paiement à la livraison</div>
+              <div class="payment-option-desc">Paye en cash quand tu reçois ta commande</div>
+            </div>
+          </label>
+          <label class="payment-option" id="payOpt2">
+            <input type="radio" name="payment" value="transfer" onchange="selectPayment(this)">
+            <span class="payment-option-icon">🏦</span>
+            <div class="payment-option-info">
+              <div class="payment-option-name">Virement bancaire</div>
+              <div class="payment-option-desc">Les coordonnées bancaires t'ont été envoyées par WhatsApp</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes / Message perso <span style="color:var(--brown3);font-weight:300">(optionnel)</span></label>
+        <textarea class="form-input" id="fnotes" placeholder="Ex: Pour un cadeau d'anniversaire 🎂 / bordure couleur rose svp..."></textarea>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div>
+      <div class="order-summary">
+        <h3>Récap de commande 🛍️</h3>
+        <div id="orderItems"></div>
+        <hr class="os-divider">
+        <div class="os-row"><span>Sous-total</span><span id="oSubtotal">0 DH</span></div>
+        <div class="os-row"><span>Livraison 🚚</span><span>35 DH</span></div>
+        <div class="os-total"><span>Total</span><span id="oTotal">35 DH</span></div>
+        <button class="place-order-btn" onclick="placeOrder()">Confirmer la commande 💖</button>
+        <div class="trust-badges">
+          <div class="trust-b"><span>🔒</span><span>Commande sécurisée</span></div>
+          <div class="trust-b"><span>💵</span><span>Paiement à la livraison</span></div>
+          <div class="trust-b"><span>🚚</span><span>Livraison 48h</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="success-page" id="successPage">
+  <div class="success-icon">💌</div>
+  <h1 class="success-title">Merci, <span id="successName">chérie</span>!</h1>
+  <p class="success-sub">Ta commande a été reçue avec succès 🎉 On va préparer tes polaroids avec beaucoup d'amour et te les livrer dans 48h.</p>
+  <div class="success-details">
+    <h4>Récapitulatif 💖</h4>
+    <div id="successSummary"></div>
+  </div>
+  <p style="font-size:0.88rem;color:var(--brown3);margin-bottom:1.5rem">📱 On te contactera sur WhatsApp pour confirmer. Si tu as des questions, n'hésite pas à nous écrire!</p>
+  <button class="btn-hero" onclick="showHome();resetAll()">Continuer à shopper 🛍️</button>
+</div>
+
+<script>
+// ===== CART STATE =====
+let cart = [];
+const DELIVERY = 35;
+
+// ===== CURSOR =====
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=(mx-4)+'px';cursor.style.top=(my-4)+'px';
+});
+function animCursor(){
+  fx+=(mx-fx)*0.12;fy+=(my-fy)*0.12;
+  follower.style.left=(fx-16)+'px';follower.style.top=(fy-16)+'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('button,a,.pack-card,.review-card,.why-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2)';follower.style.transform='scale(1.5)';});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';follower.style.transform='scale(1)';});
+});
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ===== MOBILE MENU =====
+function openMobileMenu(){document.getElementById('mobileMenu').style.display='flex';setTimeout(()=>document.getElementById('mobileMenu').classList.add('open'),10);}
+function closeMobileMenu(){const m=document.getElementById('mobileMenu');m.classList.remove('open');setTimeout(()=>m.style.display='none',300);}
+
+// ===== SCROLL ANIMATION =====
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// ===== PACK TABS =====
+function showPackType(type){
+  document.querySelectorAll('.pack-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.pack-card').forEach(c=>{
+    c.classList.toggle('pack-hidden',c.dataset.type!==type);
+  });
+}
+
+// ===== CART SYSTEM =====
+function addToCart(btn){
+  const card=btn.closest('.pack-card');
+  const item={id:Date.now(),name:card.dataset.name,price:parseInt(card.dataset.price),photos:card.dataset.photos,qty:1};
+  const existing=cart.find(i=>i.name===item.name);
+  if(existing){existing.qty++;}else{cart.push(item);}
+  updateCartUI();
+  showToast('Ajouté: '+item.name+' ('+item.price+' DH)');
+  openCart();
+}
+
+function removeFromCart(id){
+  cart=cart.filter(i=>i.id!==id);
+  updateCartUI();
+}
+function changeQty(id,delta){
+  const item=cart.find(i=>i.id===id);
+  if(item){item.qty+=delta;if(item.qty<=0){cart=cart.filter(i=>i.id!==id);}}
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  const itemsEl=document.getElementById('cartItems');
+  const footerEl=document.getElementById('cartFooter');
+  if(cart.length===0){
+    itemsEl.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🌸</div><p>Ton panier est vide pour l\'instant…</p></div>';
+    footerEl.style.display='none';
+  }else{
+    itemsEl.innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div class="cart-item-icon">📸</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-type">${i.photos} photos polaroid</div>
+          <div class="cart-qty">
+            <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+            <span class="qty-num">${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+            <button class="cart-remove" onclick="removeFromCart(${i.id})">✕</button>
+          </div>
+        </div>
+        <div class="cart-item-price">${i.price*i.qty} DH</div>
+      </div>`).join('');
+    footerEl.style.display='block';
+    document.getElementById('cartSubtotal').textContent=total+' DH';
+    document.getElementById('cartTotal').textContent=(total+DELIVERY)+' DH';
+  }
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+// ===== TOAST =====
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ===== NAVIGATION =====
+function showHome(){
+  document.getElementById('mainSite').style.display='block';
+  document.getElementById('checkoutPage').classList.remove('active');
+  document.getElementById('successPage').classList.remove('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goToCheckout(){
+  if(cart.length===0){showToast('Ajoute d\'abord un pack au panier!');return;}
+  closeCart();
+  document.getElementById('mainSite').style.display='none';
+  document.getElementById('checkoutPage').classList.add('active');
+  renderOrderSummary();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function scrollToSection(id){
+  showHome();
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});},100);
+}
+
+// ===== ORDER SUMMARY =====
+function renderOrderSummary(){
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const items=cart.map(i=>`
+    <div class="os-item">
+      <div class="os-icon">📸</div>
+      <div class="os-info"><div class="os-name">${i.name}</div><div class="os-qty">x${i.qty} — ${i.photos} photos</div></div>
+      <div class="os-price">${i.price*i.qty} DH</div>
+    </div>`).join('');
+  document.getElementById('orderItems').innerHTML=items;
+  document.getElementById('oSubtotal').textContent=total+' DH';
+  document.getElementById('oTotal').textContent=(total+DELIVERY)+' DH';
+}
+
+// ===== UPLOAD =====
+function handleUpload(input){
+  const files=Array.from(input.files);
+  const previews=document.getElementById('uploadedPreviews');
+  const count=document.getElementById('uploadCount');
+  previews.innerHTML='';
+  files.forEach(f=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=document.createElement('img');
+      img.src=e.target.result;img.className='preview-thumb';
+      previews.appendChild(img);
+    };
+    reader.readAsDataURL(f);
+  });
+  count.textContent=files.length+' photo(s) sélectionnée(s) ✓';
+}
+
+// ===== PAYMENT SELECTION =====
+function selectPayment(input){
+  document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));
+  input.closest('.payment-option').classList.add('selected');
+}
+
+// ===== DRAG & DROP =====
+const uz=document.getElementById('uploadZone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('dragover');});
+uz.addEventListener('dragleave',()=>uz.classList.remove('dragover'));
+uz.addEventListener('drop',e=>{
+  e.preventDefault();uz.classList.remove('dragover');
+  const dt=new DataTransfer();
+  Array.from(e.dataTransfer.files).forEach(f=>dt.items.add(f));
+  document.getElementById('photoUpload').files=dt.files;
+  handleUpload(document.getElementById('photoUpload'));
+});
+
+// ===== PLACE ORDER =====
+function placeOrder(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const city=document.getElementById('fcity').value.trim();
+  const addr=document.getElementById('faddress').value.trim();
+  const photos=document.getElementById('photoUpload').files.length;
+  if(!name||!phone||!city||!addr){showToast('⚠️ Remplis tous les champs obligatoires!');return;}
+  if(photos===0){showToast('⚠️ Upload tes photos d\'abord!');return;}
+  const payment=document.querySelector('input[name=payment]:checked').value;
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0)+DELIVERY;
+  const summaryRows=cart.map(i=>`<div class="success-row"><span>${i.name} x${i.qty}</span><span>${i.price*i.qty} DH</span></div>`).join('');
+  document.getElementById('successSummary').innerHTML=summaryRows+`
+    <div class="success-row"><span>Livraison</span><span>${DELIVERY} DH</span></div>
+    <div class="success-row"><span>Total</span><span>${total} DH</span></div>
+    <div class="success-row"><span>Paiement</span><span>${payment==='cod'?'À la livraison':'Virement'}</span></div>
+    <div class="success-row"><span>Ville</span><span>${city}</span></div>`;
+  document.getElementById('successName').textContent=name;
+  document.getElementById('checkoutPage').classList.remove('active');
+  document.getElementById('successPage').classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function resetAll(){
+  cart=[];updateCartUI();
+  document.getElementById('fname').value='';
+  document.getElementById('fphone').value='';
+  document.getElementById('fcity').value='';
+  document.getElementById('faddress').value='';
+  document.getElementById('fnotes').value='';
+  document.getElementById('uploadedPreviews').innerHTML='';
+  document.getElementById('uploadCount').textContent='';
+}
+</script>
+</body>
+</html>
